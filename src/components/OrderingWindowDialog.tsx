@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SprinkleRule } from "@/components/SprinkleRule";
-import {
-  getOrderingWindow,
-  oneTimeOrderMailto,
-  ONE_TIME_ORDER_EMAIL,
-  type OrderingWindow,
-} from "@/lib/ordering-window";
+import { getOrderingWindow, type OrderingWindow } from "@/lib/ordering-window";
 
 /**
  * Tells a parent whether ordering is open today.
@@ -17,8 +12,8 @@ import {
  * cached and a server-rendered date would go stale and tell someone it was
  * still the 1st a week later.
  *
- * Deliberately not a hard block: a parent who needs a birthday sorted out of
- * cycle is pointed at the office instead of being turned away.
+ * Deliberately not a hard block: it tells a parent where things stand without
+ * stopping them reaching the form.
  */
 export function OrderingWindowDialog({ autoShow = true }: { autoShow?: boolean }) {
   const [window_, setWindow] = useState<OrderingWindow | null>(null);
@@ -94,9 +89,9 @@ export function OrderingWindowDialog({ autoShow = true }: { autoShow?: boolean }
             </h2>
             <SprinkleRule width={140} className="mt-3" />
             <p className="mt-4 leading-relaxed text-muted">
-              Today is the 1st, so you can place orders for {nextOpensMonth} birthdays
-              now. You&rsquo;re welcome to order for later months too if you&rsquo;d like
-              to plan ahead.
+              Ordering is open today, so you can place orders for {nextOpensMonth}
+              birthdays now. You&rsquo;re welcome to order for later months too if
+              you&rsquo;d like to plan ahead.
             </p>
             <p className="mt-3 leading-relaxed text-muted">
               Please order at least two days before the birthday.
@@ -117,27 +112,13 @@ export function OrderingWindowDialog({ autoShow = true }: { autoShow?: boolean }
             </h2>
             <SprinkleRule width={140} className="mt-3" />
             <p className="mt-4 leading-relaxed text-muted">
-              Orders open on the 1st of every month. The next date is{" "}
+              The next ordering date is{" "}
               <strong className="text-ink">{nextOpensLabel}</strong>
               {daysUntilOpen > 0 && (
                 <> — {daysUntilOpen === 1 ? "tomorrow" : `${daysUntilOpen} days away`}</>
               )}
               . You&rsquo;ll be able to order for {nextOpensMonth} and any later month.
             </p>
-
-            <div className="mt-5 rounded-xl bg-berryl px-4 py-4">
-              <p className="font-semibold">Need a one-time order before then?</p>
-              <p className="mt-1 text-sm text-ink/80">
-                If a birthday falls before the next ordering date, email the office and
-                we&rsquo;ll arrange it.
-              </p>
-              <a href={oneTimeOrderMailto()} className="btn-berry mt-3 w-full !py-2.5 text-sm">
-                Email a one-time request
-              </a>
-              <p className="mt-2 break-all text-center text-xs text-muted">
-                {ONE_TIME_ORDER_EMAIL}
-              </p>
-            </div>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <button onClick={dismiss} className="btn-quiet flex-1">
